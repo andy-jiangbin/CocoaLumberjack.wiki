@@ -1,34 +1,63 @@
-### Lumberjack is Fast & Simple, yet Powerful & Flexible.
+## Beginner
 
-It is similar in concept to other popular logging frameworks such as log4j, yet is designed specifically for objective-c, and takes advantage of features such as multi-threading, grand central dispatch (if available), lockless atomic operations, and the dynamic nature of the objective-c runtime.
+<table>
+  <tr>
+    <td>[[GettingStarted]]</td>
+    <td>Get up and running using the Lumberjack Framework</td>
+  </tr>
+  <tr>
+    <td>[[CustomFormatters]]</td>
+    <td>How to write your own custom formatters</td>
+  </tr>
+  <tr>
+    <td>[[FAQ]]</td>
+    <td>Frequently asked questions</td>
+  </tr>
+  <tr>
+    <td>[[Performance]]</td>
+    <td>Analysis of performance with benchmarks</td>
+  </tr>
+  <tr>
+    <td>[[ProblemSolution]]</td>
+    <td>Common issues you may encounter and their solutions</td>
+  </tr>
+</table>
 
-### Lumberjack is Fast
+## Intermediate
 
-In most cases it is an order of magnitude faster than NSLog.
+<table>
+  <tr>
+    <td>[[Architecture]]</td>
+    <td>Lumberjack internals & overview</td>
+  </tr>
+  <tr>
+    <td>[[CustomContext]]</td>
+    <td>Taking advantage of logging contexts</td>
+  </tr>
+  <tr>
+    <td>[[CustomLoggers]]</td>
+    <td>How to write your own custom loggers</td>
+  </tr>
+  <tr>
+    <td>[[CustomLogLevels]]</td>
+    <td>How to add or customize log levels</td>
+  </tr>
+</table>
 
-### Lumberjack is Simple
+## Advanced
 
-It takes as little as a single line of code to configure lumberjack when your application launches. Then simply replace your NSLog statements with DDLog statements and that's about it. (And the DDLog macros have the exact same format and syntax as NSLog, so it's super easy.)
+<table>
+  <tr>
+    <td>[[DynamicLogLevels]]</td>
+    <td>Dynamically changing log levels during run-time</td>
+  </tr>
+  <tr>
+    <td>[[FineGrainedLogging]]</td>
+    <td>When you need something more advanced than simple log levels</td>
+  </tr>
+  <tr>
+    <td>[[LogFileManagement]]</td>
+    <td>Compress your log files, or upload them to a server</td>
+  </tr>
+</table>
 
-### Lumberjack is Powerful:
-
-One log statement can be sent to multiple loggers, meaning you can log to a file and the console simultaneously. Want more? Create your own loggers (it's easy) and send your log statements over the network. Or to a database or distributed file system. The sky is the limit.
-
-### Lumberjack is Flexible:
-
-Configure your logging however you want. Change log levels per file (perfect for debugging). Change log levels per logger (verbose console, but concise log file). Change log levels per xcode configuration (verbose debug, but concise release). Have your log statements compiled out of the release build. Customize the number of log levels for your application. Add your own fine-grained logging. Dynamically change log levels during runtime. Choose how & when you want your log files to be rolled. Upload your log files to a central server. Compress archived log files to save disk space...
-
-<br/>
-This framework is for you if:
-
--   You're looking for a way to track down that impossible-to-reproduce bug that keeps popping up in the field.
--   You're frustrated with the super short console log on the iPhone.
--   You're looking to take your application to the next level in terms of support and stability.
--   You're looking for an enterprise level logging solution for your application (Mac or iPhone).
-
-<br/>
-**[[Get started using the Cocoa Lumberjack Framework | GettingStarted]]**
-
-<br/>
-<br/>
-Love the project? Wanna buy me a coffee? (or a beer :D) [![donation](http://www.paypal.com/en_US/i/btn/btn_donate_SM.gif)](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=RW6R9U4ZWWZ8C)
