@@ -6,6 +6,10 @@
     <td>Get up and running using the Lumberjack Framework</td>
   </tr>
   <tr>
+    <td>[[ARC]]</td>
+    <td>Supporting ARC files in a non-ARC project</td>
+  </tr>
+  <tr>
     <td>[[CustomFormatters]]</td>
     <td>How to write your own custom formatters</td>
   </tr>
