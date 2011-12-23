@@ -1,6 +1,6 @@
-Getting started with the lumberjack framework.
+_Getting started with the lumberjack framework._
 
-## Introduction
+***
 
 There are 3 steps to getting started with the logging framework:
 
@@ -119,6 +119,12 @@ static const int ddLogLevel = LOG_LEVEL_VERBOSE;
 ```
 
 Notice that the log level is declared as a constant. This means that DDLog statements above the log level threshold will be compiled out of your project (when your compiler has optimizations turned on, as it would for your release build).
+
+### Automatic Reference Counting (ARC)
+
+The latest versions of Lumberjack use ARC. If you're not using ARC in your project, learn how to properly flag the Lumberjack files as ARC in your Xcode project on the [[ARC]] page.
+
+### Learn More about Lumberjack
 
 This is just the tip of the iceberg.
 
