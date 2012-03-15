@@ -10,6 +10,10 @@
     <td>Supporting ARC files in a non-ARC project</td>
   </tr>
   <tr>
+    <td>[[XcodeTricks]]</td>
+    <td>Using different log levels for Debug and Release builds</td>
+  </tr>
+  <tr>
     <td>[[CustomFormatters]]</td>
     <td>How to write your own custom formatters</td>
   </tr>
@@ -64,4 +68,3 @@
     <td>Compress your log files, or upload them to a server</td>
   </tr>
 </table>
-
