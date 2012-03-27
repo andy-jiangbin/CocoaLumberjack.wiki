@@ -8,7 +8,9 @@ If you've already adopted ARC, then you can just drop in Lumberjack and go. If n
 
 ## Older Non-ARC versions of Lumberjack
 
-The project was converted to ARC in version 1.3. If you are unable to adapt the ARC versions due to requirements, then you can grab the latest 1.2.X release.
+The project was converted to ARC in version 1.3. If you are unable to use the ARC versions due to requirements, then you can grab the latest 1.2.X release.
+
+_Note_ - The 1.2.X branch is deprecated, and no longer maintained.
 
 ## Supporting ARC versions of Lumberjack in Non-ARC projects
 
