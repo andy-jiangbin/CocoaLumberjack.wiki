@@ -131,7 +131,7 @@ This is just the tip of the iceberg.
 Find out how to:
 
 -   [[Automatically use different log levels for your debug vs release builds | XcodeTricks]]
--   [[Dynamically change the log level at runtime | DynamicLogLevels]]
 -   [[Tailor the log levels to suite your needs | CustomLogLevels]]
+-   [[Write your own custom formatters | CustomFormatters]]
 -   [[Write your own custom loggers | CustomLoggers]]
--   Upload log files to your server
+-   [[And more... | Home]]
