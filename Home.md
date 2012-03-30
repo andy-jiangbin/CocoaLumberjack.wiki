@@ -50,6 +50,10 @@
     <td>[[CustomLogLevels]]</td>
     <td>How to add or customize log levels</td>
   </tr>
+  <tr>
+    <td>[[PerUserLogLevels]]</td>
+    <td>Individual log levels per developer</td>
+  </tr>
 </table>
 
 ## Advanced
