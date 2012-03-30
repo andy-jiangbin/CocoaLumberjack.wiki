@@ -52,7 +52,7 @@
   </tr>
   <tr>
     <td>[[PerUserLogLevels]]</td>
-    <td>Individual log levels per developer</td>
+    <td>Different log levels per developer</td>
   </tr>
 </table>
 
