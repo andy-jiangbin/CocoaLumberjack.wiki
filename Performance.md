@@ -45,7 +45,9 @@ The best documentation I've found about ASL is a 10 part blog post from Peter Ho
 
 Without going into too much detail, the highlight (as it concerns performance) is this:
 
-> To send a log message to the ASL facility, you basically open a client connection to the ASL daemon and send the message. BUT - each thread must use a separate client connection. So, to be thread safe, every time NSLog is called it opens a new asl client connection, sends the message, and then closes the connection. (1) The lumberjack framework avoids much of the cost by creating a single re-usable asl client connection for its background logging thread.
+> To send a log message to the ASL facility, you basically open a client connection to the ASL daemon and send the message. BUT - each thread must use a separate client connection. So, to be thread safe, every time NSLog is called it opens a new asl client connection, sends the message, and then closes the connection. (1) 
+
+The lumberjack framework avoids much of the cost by creating a single re-usable asl client connection for its background logging thread.
 
 ^1 - Assuming that NSLog acts like its open-source cousin CFShow.
 
