@@ -14,6 +14,10 @@
     <td>Using different log levels for Debug and Release builds</td>
   </tr>
   <tr>
+    <td>[[XcodeColors]]</td>
+    <td>Use colors in the Xcode debugging console</td>
+  </tr>
+  <tr>
     <td>[[CustomFormatters]]</td>
     <td>How to write your own custom formatters</td>
   </tr>
