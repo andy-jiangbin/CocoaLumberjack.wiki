@@ -1,8 +1,12 @@
-It's sometimes helpful to color-coordinate your log messages. For example, you may want your error messages to print in red so they stick out. This is possible with DDTTYLogger and XcodeColors.
+It's sometimes helpful to color-coordinate your log messages. For example, you may want your error messages to print in red so they stick out.  
+This is possible with DDTTYLogger and XcodeColors.
+
+![Screenshot of DDTTYLogger and XcodeColors in action](http://www.deusty.com/blog/CocoaLumberjack/XcodeColors.png)
 
 ## Install XcodeColors
 
-XcodeColors is a simple plugin for Xcode.
+XcodeColors is a simple plugin for Xcode.  
+It allows you to use colors in the Xcode debugging console.
 
 Full installation instructions can be found on the XcodeColors project page:  
 https://github.com/robbiehanson/XcodeColors
@@ -30,7 +34,7 @@ The **default color scheme** (if you don't customize it) is:
 - DDLogWarn  : Prints in orange
 
 However, **you can fully customize the color schemes** however you like!  
-In fact, you can customize the foreground and background colors.  
+In fact, you can customize the foreground and/or background colors.  
 And you can specify any RGB value you'd like.
 
 ```objective-c
@@ -45,5 +49,26 @@ NSColor *pink = [NSColor colorWithCalibratedRed:(255/255.0) green:(58/255.0) blu
 
 [[DDTTYLogger sharedInstance] setForegroundColor:pink backgroundColor:nil forFlag:LOG_FLAG_INFO];
 
-DDLogInfo(@"Warming up printer (post-customization)"); // Pink !
+DDLogInfo(@"Warming up printer"); // Prints in Pink !
 ```
+
+## XcodeColors and iOS
+
+You may occasionally notice that colors don't work when you're debugging your app in the simulator. And you may also notice that you colors never work when debugging on the actual device. How do I fix it so it works everywhere, all the time?
+
+You can fix it in a few seconds. Here's how.
+
+- In Xcode bring up the Scheme Editor (Product -> Edit Scheme...)
+- Select "Run" (on the left), and then the "Arguments" tab
+- Add a new Environment Variable named "XcodeColors", with a value of "YES"
+
+![Configuring XcodeColors for debugging on the device](http://www.deusty.com/blog/CocoaLumberjack/XcodeColors2.png)
+
+Your colors should now work on the simulator and on the device, every single time.
+
+More information:
+
+The XcodeColors plugin is automatically loaded by Xcode when Xcode launches. When XcodeColors runs, it sets the environment variable "XcodeColors" to "YES". Thus the Xcode application itself has this environment variable set.  
+It is this environment variable that Lumberjack uses to detect whether XcodeColors is installed or not. Because if Lumberjack injects color information when XcodeColors isn't installed, then your log statements have a bunch of garbage characters in them.  
+Now any application that Xcode launches inherits the environment variables from Xcode. So if you hit build-and-go, and Xcode launches the simulator for you automatically, then the colors will work. But if you manually launch the simulator, then it doesn't inherit environment variables from Xcode (because Xcode isn't the process' parent in this case). It's a similar problem when debugging on the actual device.
+
