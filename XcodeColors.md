@@ -74,3 +74,8 @@ It is this environment variable that Lumberjack uses to detect whether XcodeColo
 
 Now any application that Xcode launches inherits the environment variables from Xcode. So if you hit build-and-go, and Xcode launches the simulator for you automatically, then the colors will work. But if you manually launch the simulator, then it doesn't inherit environment variables from Xcode (because Xcode isn't the process' parent in this case). It's a similar problem when debugging on the actual device.
 
+## Colors in the Terminal
+
+If you ever do any debugging in the Terminal, then you're in luck! **DDTTYLogger supports color in terminals as well.**
+
+If your shell supports color, the DDTTYLogger will automatically map your requested colors to the closest supported color by your shell. In most cases your terminal will be "xterm-256color", so your terminal will support 256 different colors, and you'll get a close match for whatever RGB values you configure.
