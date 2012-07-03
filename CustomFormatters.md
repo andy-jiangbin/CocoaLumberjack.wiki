@@ -84,7 +84,7 @@ MyCustomFormatter.m
 @end
 ```
 
-# Thread-safety
+# Thread-safety (simple)
 
 Let's update our example formatter to also include the timestamp. To do this we'll use NSDateFormatter. But... NSDateFormatter is NOT thread-safe. Does this pose any problems for us?
 
@@ -187,6 +187,117 @@ MyCustomFormatter.m
 - (void)willRemoveFromLogger:(id <DDLogger>)logger
 {
     loggerCount--;
+}
+
+@end
+```
+
+# Thread-safety (advanced)
+
+If a log formatter is applied to only a single logger, then thread-safety isn't generally a concern. However, it is perfectly legal to apply a single log formatter instance to multiple loggers. In this case, thread-safety is a concern as the log formatter may be running concurrently on multiple threads. That is, multiple loggers (e.g. console logger & file logger) are run concurrently within Lumberjack, and thus a single log formatter instance attached to both would run concurrently as well.
+
+However, it's typically not that difficult to support multi-threading. The most common case involves NSDateFormatter. These are not thread-safe, but there is a well established work-around by storing instances of NSDateFormatter in the thread dictionary. For example:
+
+```objective-c
+NSMutableDictionary *threadDictionary = [[NSThread currentThread] threadDictionary];
+NSDateFormatter *dateFormatter = [threadDictionary objectForKey:key];
+
+if (dateFormatter == nil)
+{
+    dateFormatter = [[NSDateFormatter alloc] init];
+    [dateFormatter setFormatterBehavior:NSDateFormatterBehavior10_4];
+    [dateFormatter setDateFormat:dateFormatString];
+    
+    [threadDictionary setObject:dateFormatter forKey:key];
+}
+```
+
+But what about the cost? There is fairly small overhead to extract the dateFormatter from the thread dictionary. And there may also be a small overhead to create the dateFormatter instance's on multiple threads within the GCD thread-pool. To mitigate these costs in the common case (single-thread case), while still maintaining support for the multi-thread case, a hybrid approach may be used:
+
+MyCustomFormatter.h
+```objective-c
+#import <Foundation/Foundation.h>
+#import "DDLog.h"
+
+@interface MyCustomFormatter : NSObject <DDLogFormatter>
+{
+    int atomicLoggerCount;
+    NSDateFormatter *threadUnsafeDateFormatter;
+}
+@end
+```
+
+MyCustomFormatter.m
+```objective-c
+#import "MyCustomFormatter.h"
+#import <libkern/OSAtomic.h>
+
+@implementation MyCustomFormatter
+
+- (NSString *)stringFromDate:(NSDate *)date
+{
+    int32_t loggerCount = OSAtomicAdd32(0, &atomicLoggerCount);
+    
+    if (loggerCount <= 1)
+    {
+        // Single-threaded mode.
+        
+        if (threadUnsafeDateFormatter == nil)
+        {
+            threadUnsafeDateFormatter = [[NSDateFormatter alloc] init];
+            [threadUnsafeDateFormatter setFormatterBehavior:NSDateFormatterBehavior10_4];
+            [threadUnsafeDateFormatter setDateFormat:dateFormatString];
+        }
+        
+        return [threadUnsafeDateFormatter stringFromDate:date];
+    }
+    else
+    {
+        // Multi-threaded mode.
+        // NSDateFormatter is NOT thread-safe.
+        
+        NSString *key = @"MyCustomFormatter_NSDateFormatter";
+        
+        NSMutableDictionary *threadDictionary = [[NSThread currentThread] threadDictionary];
+        NSDateFormatter *dateFormatter = [threadDictionary objectForKey:key];
+        
+        if (dateFormatter == nil)
+        {
+            dateFormatter = [[NSDateFormatter alloc] init];
+            [dateFormatter setFormatterBehavior:NSDateFormatterBehavior10_4];
+            [dateFormatter setDateFormat:dateFormatString];
+            
+            [threadDictionary setObject:dateFormatter forKey:key];
+        }
+        
+        return [dateFormatter stringFromDate:date];
+    }
+}
+
+- (NSString *)formatLogMessage:(DDLogMessage *)logMessage
+{
+    NSString *logLevel;
+    switch (logMessage->logFlag)
+    {
+        case LOG_FLAG_ERROR : logLevel = @"E"; break;
+        case LOG_FLAG_WARN  : logLevel = @"W"; break;
+        case LOG_FLAG_INFO  : logLevel = @"I"; break;
+        default             : logLevel = @"V"; break;
+    }
+    
+    NSString *dateAndTime = [self stringFromDate:(logMessage->timestamp)];
+    NSString *logMsg = logMessage->logMsg;
+    
+    return [NSString stringWithFormat:@"%@ %@ | %@\n", logLevel, dateAndTime, logMsg];
+}
+
+- (void)didAddToLogger:(id <DDLogger>)logger
+{
+    OSAtomicIncrement32(&atomicLoggerCount);
+}
+- (void)willRemoveFromLogger:(id <DDLogger>)logger
+{
+    OSAtomicDecrement32(&atomicLoggerCount);
 }
 
 @end
