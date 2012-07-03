@@ -2,15 +2,15 @@ How to write your own custom formatters.
 
 # Introduction
 
-Formatters may optionally be added to any logger. For example, a formatter which prepends the log level (error, warn, info, etc) to log messages being written to a file. To achieve this you may simply create and add a formatter to a file logger. Using formatters gives you the ability to customize the log message appearance without having to rewrite your log messages (or any component of the logging framework).
+**Formatters may optionally be added to any logger.** For example, a formatter which prepends the log level (error, warn, info, etc) to log messages being written to a file. To achieve this you may simply create and add a formatter to a file logger. Using formatters gives you the ability to customize the log message appearance without having to rewrite your log messages (or any component of the logging framework).
 
-Formatters can also be used to filter log messages. The criteria for filtering is entirely up to you.
+**Formatters can also be used to filter log messages.** That is, you can determine that certain log messages be excluded from a particular logger. For example, you could have a verbose console log, but a concise log file by filtering all but errors and warnings going to a file logger. The criteria for filtering is entirely up to you.
 
-And remember that formatters are applied individually to loggers. So you can format and/or filter on a per-logger basis.
+And remember that **formatters are applied individually to loggers**. So you can format and/or filter on a per-logger basis.
 
 # Details
 
-It is incredibly simple to create your own custom formatter. The protocol for DDLogFormatter is defined in DDLog.h:
+It is incredibly simple to create your own custom formatter. The protocol for DDLogFormatter is defined in DDLog.h, and there is only a single required method:
 ```objective-c
 @protocol DDLogFormatter <NSObject>
 @required
@@ -22,27 +22,34 @@ It is incredibly simple to create your own custom formatter. The protocol for DD
  * 
  * The formatter may also optionally filter the log message by returning nil.
 **/
-
 - (NSString *)formatLogMessage:(DDLogMessage *)logMessage;
 
+// ...
 @end
 ```
 
-It's pretty straight-forward. You just need to implement a single method.
+It's pretty straight-forward. The single method takes, as a parameter, an instance of DDLogMessage which contains all the information related to the log message including:
 
-The DDLogMessage object contains the information about the log message including:
-
--   LogLevel - log level of message (bitmask of flags, e.g. 0111)
--   LogFlag - log flag of message (individual flag that allowed log message to fire, e.g. 0010)
 -   LogMsg - original log message
 -   File - name of the file the log message came from
 -   Function - method the log message came from
 -   LineNumber - line number in file where the log message came from
 -   Timestamp - when the log message was executed
+-   LogLevel - log level of message (bitmask of flags, e.g. 0111)
+-   LogFlag - log flag of message (individual flag that allowed log message to fire, e.g. 0010)
 -   ThreadID - which thread issued the log message
 -   QueueLabel - name of gcd queue (if applicable)
 
-Let's write a simple formatter that automatically prepends the log level and timestamp before every log message:
+Let's write a simple formatter that automatically simply prepends the log level before every log message.  
+
+The idea is to get log messages like this:
+
+```objective-c
+DDLogError(@"Paper Jam!");       // E | Paper Jam!
+DDLogWarn(@"Low toner.");        // W | Low toner.
+DDLogInfo(@"Doc printed.");      // I | Doc printed.
+DDLogVerbose(@"Init doc_parse"); // V | Init doc_parse.
+```
 
 MyCustomFormatter.h
 ```objective-c
@@ -50,10 +57,91 @@ MyCustomFormatter.h
 #import "DDLog.h"
 
 @interface MyCustomFormatter : NSObject <DDLogFormatter>
-{   
-    NSDateFormatter *dateFormatter;
+
+@end
+```
+
+MyCustomFormatter.m
+```objective-c
+#import "MyCustomFormatter.h"
+
+@implementation MyCustomFormatter
+
+- (NSString *)formatLogMessage:(DDLogMessage *)logMessage
+{
+    NSString *logLevel;
+    switch (logMessage->logFlag)
+    {
+        case LOG_FLAG_ERROR : logLevel = @"E"; break;
+        case LOG_FLAG_WARN  : logLevel = @"W"; break;
+        case LOG_FLAG_INFO  : logLevel = @"I"; break;
+        default             : logLevel = @"V"; break;
+    }
+    
+    return [NSString stringWithFormat:@"%@ | %@\n", logLevel, logMessage->logMsg];
 }
 
+@end
+```
+
+# Thread-safety
+
+Let's update our example formatter to also include the timestamp. To do this we'll use NSDateFormatter. But... NSDateFormatter is NOT thread-safe. Does this pose any problems for us?
+
+Log formatters are applied individually to loggers. If you instantiate a log formatter instance, **and apply it to a single logger**, then you don't have to worry about thread-safety. All log messages are sent to the logger (and thus to its log formatter) via the serial dispatch queue of the logger. Thus, in this scenario, the formatLogMessage method is guaranteed to run on only a single thread at a time.
+
+It is very often the case that developers write custom formatters specifically for a particular logger. Thus it is often the case that thread-safety won't be a concern. However, defensive programming is encouraged. There are a few simple hooks that one can use to ensure their thread-unsafe log formatter isn't used inappropriately.
+
+```objective-c
+@protocol DDLogFormatter <NSObject>
+@required
+
+/**
+ * Formatters may optionally be added to any logger.
+ * This allows for increased flexibility in the logging environment.
+ * For example, log messages for log files may be formatted differently than log messages for the console.
+ * 
+ * The formatter may also optionally filter the log message by returning nil.
+**/
+- (NSString *)formatLogMessage:(DDLogMessage *)logMessage;
+
+@optional
+
+/**
+ * A single formatter instance can be added to multiple loggers.
+ * These methods provides hooks to notify the formatter of when it's added/removed.
+ *
+ * This is primarily for thread-safety.
+ * If a formatter is explicitly not thread-safe, it may wish to throw an exception if added to multiple loggers.
+ * Or if a formatter has potentially thread-unsafe code (e.g. NSDateFormatter),
+ * it could possibly use these hooks to switch to thread-safe versions of the code.
+**/
+- (void)didAddToLogger:(id <DDLogger>)logger;
+- (void)willRemoveFromLogger:(id <DDLogger>)logger;
+@end
+```
+
+Using these hooks, we can add a very simple measure to ensure we don't accidentally shoot ourself in the foot in the future.
+
+This time the idea is to get log messages like this:
+
+```objective-c
+DDLogError(@"Paper Jam!");       // E 2010/05/20 15:33:18:621 | Paper Jam!
+DDLogWarn(@"Low toner.");        // W 2010/05/20 15:33:18:621 | Low toner.
+DDLogInfo(@"Doc printed.");      // I 2010/05/20 15:33:18:621 | Doc printed.
+DDLogVerbose(@"Init doc_parse"); // V 2010/05/20 15:33:18:621 | Init doc_parse.
+```
+
+MyCustomFormatter.h
+```objective-c
+#import <Foundation/Foundation.h>
+#import "DDLog.h"
+
+@interface MyCustomFormatter : NSObject <DDLogFormatter>
+{
+    int loggerCount;
+    NSDateFormatter *threadUnsafeDateFormatter;
+}
 @end
 ```
 
@@ -67,9 +155,9 @@ MyCustomFormatter.m
 {
     if((self = [super init]))
     {
-        dateFormatter = [[NSDateFormatter alloc] init];
-        [dateFormatter setFormatterBehavior:NSDateFormatterBehavior10_4];
-        [dateFormatter setDateFormat:@"yyyy/MM/dd HH:mm:ss:SSS"];
+        threadUnsafeDateFormatter = [[NSDateFormatter alloc] init];
+        [threadUnsafeDateFormatter setFormatterBehavior:NSDateFormatterBehavior10_4];
+        [threadUnsafeDateFormatter setDateFormat:@"yyyy/MM/dd HH:mm:ss:SSS"];
     }
     return self;
 }
@@ -85,28 +173,21 @@ MyCustomFormatter.m
         default             : logLevel = @"V"; break;
     }
     
-    NSString *dateAndTime = [dateFormatter stringFromDate:(logMessage->timestamp)];
-    
+    NSString *dateAndTime = [threadUnsafeDateFormatter stringFromDate:(logMessage->timestamp)];
     NSString *logMsg = logMessage->logMsg;
     
     return [NSString stringWithFormat:@"%@ %@ | %@\n", logLevel, dateAndTime, logMsg];
 }
 
-- (void)dealloc
+- (void)didAddToLogger:(id <DDLogger>)logger
 {
-    [dateFormatter release];
-    [super dealloc];
+    loggerCount++;
+    NSAssert(loggerCount <= 1, @"This logger isn't thread-safe");
+}
+- (void)willRemoveFromLogger:(id <DDLogger>)logger
+{
+    loggerCount--;
 }
 
 @end
 ```
-
-The idea is to get log messages like this:
-
-```objective-c
-DDLogError(@"Paper Jam!");       // E 2010/05/20 15:33:18:621 | Paper Jam!
-DDLogWarn(@"Low toner.");        // W 2010/05/20 15:33:18:621 | Low toner.
-DDLogInfo(@"Doc printed.");      // I 2010/05/20 15:33:18:621 | Doc printed.
-DDLogVerbose(@"Init doc_parse"); // V 2010/05/20 15:33:18:621 | Init doc_parse.
-```
-
