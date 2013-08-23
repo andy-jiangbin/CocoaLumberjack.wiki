@@ -1,7 +1,7 @@
 It's sometimes helpful to color-coordinate your log messages. For example, you may want your error messages to print in red so they stick out.  
 This is possible with DDTTYLogger and XcodeColors.
 
-![Screenshot of DDTTYLogger and XcodeColors in action](http://www.deusty.com/blog/CocoaLumberjack/XcodeColors.png)
+<a href="http://www.flickr.com/photos/100714763@N06/9576120087/" title="Screen Shot 2013-08-23 at 10.30.09 AM by robbiehanson, on Flickr"><img src="http://farm4.staticflickr.com/3755/9576120087_bf2a3cae91_c.jpg" width="800" height="568" alt="Screen Shot 2013-08-23 at 10.30.09 AM"></a>
 
 ## Install XcodeColors
 
