@@ -28,7 +28,7 @@ The first thing to note is the requirements for supporting ARC in any capacity i
 
 If you attempt to compile the latest versions of Lumberjack in a non-arc project, you'll receive a warning:
 
-![Screenshot of ARC warnings](http://www.deusty.com/blog/CocoaLumberjack/arc1.png)
+<a href="http://www.flickr.com/photos/100714763@N06/9575917959/" title="CocoaLumberjack_arc1 by robbiehanson, on Flickr"><img src="http://farm4.staticflickr.com/3802/9575917959_308e718f03_c.jpg" width="800" height="438" alt="CocoaLumberjack_arc1"></a>
 
 Don't ignore these warnings! You'll leak memory like crazy if you do!
 
@@ -36,10 +36,10 @@ Don't ignore these warnings! You'll leak memory like crazy if you do!
 
 First ensure you're using the Apple LLVM compiler (version 3.0 or newer):
 
-![Xcode build setting for Apple LLVM compiler](http://www.deusty.com/blog/CocoaLumberjack/arc2.png)
+<a href="http://www.flickr.com/photos/100714763@N06/9578711976/" title="CocoaLumberjack_arc2 by robbiehanson, on Flickr"><img src="http://farm8.staticflickr.com/7425/9578711976_29271ff45e_c.jpg" width="800" height="438" alt="CocoaLumberjack_arc2"></a>
 
 Then tell the compiler that the Lumberjack files are ARC:
 
-![Flagging files as ARC in Xcode](http://www.deusty.com/blog/CocoaLumberjack/arc3.png)
+<a href="http://www.flickr.com/photos/100714763@N06/9578712266/" title="CocoaLumberjack_arc3 by robbiehanson, on Flickr"><img src="http://farm8.staticflickr.com/7355/9578712266_8752306de7_c.jpg" width="800" height="491" alt="CocoaLumberjack_arc3"></a>
 
 The warnings will go away, and the compiler will automatically add all the proper retain/release/autorelease calls to the ARC files during compilation.
