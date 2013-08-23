@@ -42,7 +42,7 @@ Now add a **CONFIGURATION\_DEBUG** value to this setting.
 
 Your project settings should look like this:
 
-![http://www.deusty.com/blog/CocoaLumberjack/xcode1.png](http://www.deusty.com/blog/CocoaLumberjack/xcode1.png)
+<a href="http://www.flickr.com/photos/100714763@N06/9575919913/" title="CocoaLumberjack_xcode1 by robbiehanson, on Flickr"><img src="http://farm8.staticflickr.com/7410/9575919913_4655514922_o.png" width="653" height="673" alt="CocoaLumberjack_xcode1"></a>
 
 Next, switch the configuration to **Release Configuration**.
 
@@ -50,7 +50,7 @@ Now add a **CONFIGURATION\_RELEASE** to the **Preprocessor Macros Not Used In Pr
 
 Your project settings should look like this:
 
-![http://www.deusty.com/blog/CocoaLumberjack/xcode2.png](http://www.deusty.com/blog/CocoaLumberjack/xcode2.png)
+<a href="http://www.flickr.com/photos/100714763@N06/9575920131/" title="CocoaLumberjack_xcode2 by robbiehanson, on Flickr"><img src="http://farm4.staticflickr.com/3808/9575920131_52625d8f01_o.png" width="653" height="673" alt="CocoaLumberjack_xcode2"></a>
 
 And that's all there is to it. You're done!\
 
