@@ -81,8 +81,10 @@ The numbers for test \#4 came from some projects that I've worked on in the past
 
 Note that all of these benchmark test are configurable. So if you wanted to try, for example, test \#4 with different percentages, you can easily change the test yourself.
 
-![http://www.deusty.com/blog/CocoaLumberjack/benchmark\_iMac.png](http://www.deusty.com/blog/CocoaLumberjack/benchmark\_iMac.png)
-
-![http://www.deusty.com/blog/CocoaLumberjack/benchmark\_iPhone3GS.png](http://www.deusty.com/blog/CocoaLumberjack/benchmark\_iPhone3GS.png)
-
-![http://www.deusty.com/blog/CocoaLumberjack/benchmark\_powerMac.png](http://www.deusty.com/blog/CocoaLumberjack/benchmark\_powerMac.png)
+<a href="http://www.flickr.com/photos/100714763@N06/9575919309/" title="CocoaLumberjack_benchmark_iPhone3GS by robbiehanson, on Flickr"><img src="http://farm6.staticflickr.com/5465/9575919309_522d129a6b_c.jpg" width="800" height="567" alt="CocoaLumberjack_benchmark_iPhone3GS"></a>
+<br/><br/><br/><br/>
+<a href="http://www.flickr.com/photos/100714763@N06/9578712828/" title="CocoaLumberjack_benchmark_iPad by robbiehanson, on Flickr"><img src="http://farm6.staticflickr.com/5335/9578712828_8a1c717c4a_c.jpg" width="800" height="567" alt="CocoaLumberjack_benchmark_iPad"></a>
+<br/><br/><br/><br/>
+<a href="http://www.flickr.com/photos/100714763@N06/9575918737/" title="CocoaLumberjack_benchmark_iMac by robbiehanson, on Flickr"><img src="http://farm6.staticflickr.com/5541/9575918737_fd21649c6c_c.jpg" width="800" height="567" alt="CocoaLumberjack_benchmark_iMac"></a>
+<br/><br/><br/><br/>
+<a href="http://www.flickr.com/photos/100714763@N06/9575919599/" title="CocoaLumberjack_benchmark_powerMac by robbiehanson, on Flickr"><img src="http://farm4.staticflickr.com/3727/9575919599_c08287fefe_c.jpg" width="800" height="567" alt="CocoaLumberjack_benchmark_powerMac"></a>
