@@ -62,7 +62,7 @@ You can fix it in a few seconds. Here's how.
 - Select "Run" (on the left), and then the "Arguments" tab
 - Add a new Environment Variable named "XcodeColors", with a value of "YES"
 
-![Configuring XcodeColors for debugging on the device](http://www.deusty.com/blog/CocoaLumberjack/XcodeColors2.png)
+<a href="http://www.flickr.com/photos/100714763@N06/9578924278/" title="Screen Shot 2013-08-23 at 10.32.59 AM by robbiehanson, on Flickr"><img src="http://farm6.staticflickr.com/5330/9578924278_1aa7431003_c.jpg" width="800" height="530" alt="Screen Shot 2013-08-23 at 10.32.59 AM"></a>
 
 Your colors should now work on the simulator and on the device, every single time.
 
