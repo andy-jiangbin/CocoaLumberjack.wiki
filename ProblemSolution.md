@@ -13,3 +13,11 @@ A solution was posted to [StackOverflow](http://stackoverflow.com/questions/3313
 ```
 
 This was also reported in Issue \#10 (concerning Mac OS X 10.5), and the linker flag was reported to work.
+
+### Xcode 4.4 or later required
+
+*Problem:* Your application fails to build because of the Xcode modern syntax @{} for dictionaries ...
+
+*Cause:* This is because Xcode 4.4 or later is required to process this.
+*Solution:* Upgrade to the latest Xcode version.
+*Mac OS X 10.6 solution:* If you still need to support Mac OS X 10.6, please use an older version of Lumberjack that can be built using an older Xcode
