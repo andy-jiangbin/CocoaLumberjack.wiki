@@ -41,7 +41,7 @@ You can use all this information to customize the format of your log messages. F
 
 You'll also notice there is a "logContext" variable. Now, by default, the log context of every message is zero. However, this can easily be customized.
 
-Example 2 above mentioned using Lumberjack in third party frameworks. A great example of this is the [CocoaHTTPServer](http://code.google.com/p/cocoahttpserver/) project. This open-source library provides an embeddable and customizable HTTP server for Mac and iOS applications. Since the project is sizable, it includes extensive logging which enables its functionality to be very transparent for those using the project. Debugging a complex problem becomes a lot easier when you can crank up the log level and see exactly how HTTP requests are coming into the system and being processed.
+Example 2 above mentioned using Lumberjack in third party frameworks. A great example of this is the [CocoaHTTPServer](https://github.com/robbiehanson/CocoaHTTPServer) project. This open-source library provides an embeddable and customizable HTTP server for Mac and iOS applications. Since the project is sizable, it includes extensive logging which enables its functionality to be very transparent for those using the project. Debugging a complex problem becomes a lot easier when you can crank up the log level and see exactly how HTTP requests are coming into the system and being processed.
 
 The HTTP server project then defines its own log messages, using a custom context:
 
