@@ -18,15 +18,16 @@ Not a problem. Lumberjack can help!
 
 If you look closely at the definitions in the DDLog header file, you'll notice something interesting:
 ```objective-c
-#define LOG_FLAG_ERROR    (1 << 0)  // 0...0001
-#define LOG_FLAG_WARN     (1 << 1)  // 0...0010
-#define LOG_FLAG_INFO     (1 << 2)  // 0...0100
-#define LOG_FLAG_VERBOSE  (1 << 3)  // 0...1000
+#define LOG_FLAG_ERROR    (1 << 0)  // 0...00001
+#define LOG_FLAG_WARN     (1 << 1)  // 0...00010
+#define LOG_FLAG_INFO     (1 << 2)  // 0...00100
+#define LOG_FLAG_DEBUG    (1 << 3)  // 0...01000
+#define LOG_FLAG_VERBOSE  (1 << 4)  // 0...10000
 
 #define LOG_ERROR   (ddLogLevel & LOG_FLAG_ERROR) // Bitwise AND
 ```
 
-Lumberjack is actually using a bitmask! And it is only using 4 bits. This means that every other bit is **reserved for you**.
+Lumberjack is actually using a bitmask! And it is only using 5 bits. This means that every other bit is **reserved for you**.
 
 The Lumberjack framework actually comes with a sample Xcode project that demonstrates fine-grained logging. The demo project is based upon example \#2 above. Here is how it works:
 
@@ -38,11 +39,11 @@ So we create our own logging header file to be used by our application. We'll ca
 ```objective-c
 #import "DDLog.h"
 
-// The first 4 bits are being used by the standard levels (0 - 3) 
+// The first 5 bits are being used by the standard levels (0 - 4) 
 // All other bits are fair game for us to use.
 
-#define LOG_FLAG_FOOD_TIMER    (1 << 4)  // 0...0010000
-#define LOG_FLAG_SLEEP_TIMER   (1 << 5)  // 0...0100000
+#define LOG_FLAG_FOOD_TIMER    (1 << 5)  // 0...0100000
+#define LOG_FLAG_SLEEP_TIMER   (1 << 6)  // 0...1000000
 
 #define LOG_FOOD_TIMER  (ddLogLevel & LOG_FLAG_FOOD_TIMER)
 #define LOG_SLEEP_TIMER (ddLogLevel & LOG_FLAG_SLEEP_TIMER)
@@ -59,7 +60,7 @@ Now we have two new macros that can be used in our application.
 -   DDLogFoodTimer(...)
 -   DDLogSleepTimer(...)
 
-We also defined LOG\_FLAG\_TIMERS which can be used to enable both loggers. LOG\_FLAG\_FOOD\_TIMER | LOG\_FLAG\_SLEEP\_TIMER = 0010000 | 0100000 = 0110000
+We also defined LOG\_FLAG\_TIMERS which can be used to enable both loggers. LOG\_FLAG\_FOOD\_TIMER | LOG\_FLAG\_SLEEP\_TIMER = 0100000 | 1000000 = 1100000
 
 Then in our source code files we just make sure that our ddLogLevel bitmask has the flags set to enable logging for our timers:
 
