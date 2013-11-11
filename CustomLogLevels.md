@@ -1,19 +1,20 @@
-How to add or customize log levels
+How to add or customise log levels
 
 ### Introduction
 
-By default, Lumberjack comes with 4 pre-defined log levels:
+By default, Lumberjack comes with 5 pre-defined log levels:
 
 -   Error
 -   Warn
 -   Info
+-   Debug
 -   Verbose
 
 The small number of levels helps those who are new to logging frameworks. (When there are 16 different log levels, it can be become difficult to choose...)
 
 However, this might not be the proper choice for your project. Or perhaps you're familiar with another logging framework, and you'd like to use the same notations.
 
-You're in luck because **you can customize the log levels however you want**! In fact Lumberjack has structured it's macros to make it easy to customize.
+You're in luck because **you can customise the log levels however you want**! In fact Lumberjack has structured it's macros to make it easy to customise.
 
 ### Details
 
@@ -44,26 +45,31 @@ MYLog.h:
 #undef LOG_FLAG_ERROR
 #undef LOG_FLAG_WARN 
 #undef LOG_FLAG_INFO
+#undef LOG_FLAG_DEBUG
 #undef LOG_FLAG_VERBOSE
 
 #undef LOG_LEVEL_ERROR
 #undef LOG_LEVEL_WARN
 #undef LOG_LEVEL_INFO
+#undef LOG_LEVEL_DEBUG
 #undef LOG_LEVEL_VERBOSE
 
 #undef LOG_ERROR
 #undef LOG_WARN
 #undef LOG_INFO
+#undef LOG_DEBUG
 #undef LOG_VERBOSE
 
 #undef DDLogError
 #undef DDLogWarn
 #undef DDLogInfo
+#undef DDLogDebug
 #undef DDLogVerbose
 
 #undef DDLogCError
 #undef DDLogCWarn
 #undef DDLogCInfo
+#undef DDLogCDebug
 #undef DDLogCVerbose
 
 // Now define everything how we want it
@@ -103,4 +109,3 @@ MYLog.h:
 #define DDLogCInfo(frmt, ...)   ASYNC_LOG_C_MAYBE(ddLogLevel, LOG_FLAG_INFO,   0, frmt, ##__VA_ARGS__)
 #define DDLogCDebug(frmt, ...)  ASYNC_LOG_C_MAYBE(ddLogLevel, LOG_FLAG_DEBUG,  0, frmt, ##__VA_ARGS__)
 ```
-
