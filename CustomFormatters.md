@@ -48,6 +48,7 @@ The idea is to get log messages like this:
 DDLogError(@"Paper Jam!");       // E | Paper Jam!
 DDLogWarn(@"Low toner.");        // W | Low toner.
 DDLogInfo(@"Doc printed.");      // I | Doc printed.
+DDLogDebug(@"Debugging");        // D | Debugging
 DDLogVerbose(@"Init doc_parse"); // V | Init doc_parse.
 ```
 
@@ -75,6 +76,7 @@ MyCustomFormatter.m
         case LOG_FLAG_ERROR : logLevel = @"E"; break;
         case LOG_FLAG_WARN  : logLevel = @"W"; break;
         case LOG_FLAG_INFO  : logLevel = @"I"; break;
+        case LOG_FLAG_DEBUG : logLevel = @"D"; break;
         default             : logLevel = @"V"; break;
     }
     
@@ -129,6 +131,7 @@ This time the idea is to get log messages like this:
 DDLogError(@"Paper Jam!");       // E 2010/05/20 15:33:18:621 | Paper Jam!
 DDLogWarn(@"Low toner.");        // W 2010/05/20 15:33:18:621 | Low toner.
 DDLogInfo(@"Doc printed.");      // I 2010/05/20 15:33:18:621 | Doc printed.
+DDLogDebug(@"Debugging");        // D 2010/05/20 15:33:18:621 | Debugging
 DDLogVerbose(@"Init doc_parse"); // V 2010/05/20 15:33:18:621 | Init doc_parse.
 ```
 
@@ -170,6 +173,7 @@ MyCustomFormatter.m
         case LOG_FLAG_ERROR : logLevel = @"E"; break;
         case LOG_FLAG_WARN  : logLevel = @"W"; break;
         case LOG_FLAG_INFO  : logLevel = @"I"; break;
+        case LOG_FLAG_DEBUG : logLevel = @"D"; break;
         default             : logLevel = @"V"; break;
     }
     
@@ -282,6 +286,7 @@ MyCustomFormatter.m
         case LOG_FLAG_ERROR : logLevel = @"E"; break;
         case LOG_FLAG_WARN  : logLevel = @"W"; break;
         case LOG_FLAG_INFO  : logLevel = @"I"; break;
+        case LOG_FLAG_DEBUG : logLevel = @"D"; break;
         default             : logLevel = @"V"; break;
     }
     
