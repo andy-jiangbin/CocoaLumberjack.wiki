@@ -65,6 +65,7 @@ So all you need to do is decide which log level each NSLog statement belongs to.
 -   DDLogError
 -   DDLogWarn
 -   DDLogInfo
+-   DDLogDebug
 -   DDLogVerbose
 
 (You can also [[customize the levels or the level names | CustomLogLevels]]. Or you can [[add fine-grained control on top of or instead of simple levels | FineGrainedLogging]].)
@@ -76,6 +77,7 @@ These tie into the log level just as you would expect
 -   If you set the log level to LOG\_LEVEL\_ERROR, then you will only see DDLogError statements.
 -   If you set the log level to LOG\_LEVEL\_WARN, then you will only see DDLogError and DDLogWarn statements.
 -   If you set the log level to LOG\_LEVEL\_INFO, you'll see Error, Warn and Info statements.
+-   If you set the log level to LOG\_LEVEL\_DEBUG, you'll see Error, Warn, Info and Debug statements.
 -   If you set the log level to LOG\_LEVEL\_VERBOSE, you'll see all DDLog statements.
 -   If you set the log level to LOG\_LEVEL\_OFF, you won't see any DDLog statements.
 
@@ -118,7 +120,7 @@ static const int ddLogLevel = LOG_LEVEL_VERBOSE;
 @end
 ```
 
-Notice that the log level is declared as a constant. This means that DDLog statements above the log level threshold will be compiled out of your project (when your compiler has optimizations turned on, as it would for your release build).
+Notice that the log level is declared as a constant. This means that DDLog statements above the log level threshold will be compiled out of your project (when your compiler has optimisations turned on, as it would for your release build).
 
 ### Automatic Reference Counting (ARC)
 
