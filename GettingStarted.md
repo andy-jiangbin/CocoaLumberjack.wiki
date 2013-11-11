@@ -134,6 +134,7 @@ Find out how to:
 
 -   [[Automatically use different log levels for your debug vs release builds | XcodeTricks]]
 -   [[Tailor the log levels to suite your needs | CustomLogLevels]]
+-   [[Filter logs based on logger settings | PerLoggerLogLevels]]
 -   [[Write your own custom formatters | CustomFormatters]]
 -   [[Write your own custom loggers | CustomLoggers]]
 -   [[And more... | Home]]
