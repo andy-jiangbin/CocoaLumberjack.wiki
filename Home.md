@@ -14,6 +14,10 @@
     <td>Using different log levels for Debug and Release builds</td>
   </tr>
   <tr>
+    <td>[[PerLoggerLogLevels]]</td>
+    <td>Using different log levels for each logger</td>
+  </tr>
+  <tr>
     <td>[[XcodeColors]]</td>
     <td>Use colors in the Xcode debugging console</td>
   </tr>
