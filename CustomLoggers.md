@@ -68,8 +68,8 @@ MyCustomLogger.m
 {
     NSString *logMsg = logMessage->logMsg;
 
-    if (logFormatter)
-        logMsg = [logFormatter formatLogMessage:logMessage];
+    if (self.logFormatter)
+        logMsg = [self.logFormatter formatLogMessage:logMessage];
 
     if (logMsg)
     {
