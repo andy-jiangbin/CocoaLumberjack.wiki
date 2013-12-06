@@ -54,7 +54,7 @@ DDLogInfo(@"Warming up printer"); // Prints in Pink !
 
 ## XcodeColors and iOS
 
-You may occasionally notice that colors don't work when you're debugging your app in the simulator. And you may also notice that you colors never work when debugging on the actual device. How do I fix it so it works everywhere, all the time?
+You may occasionally notice that colors don't work when you're debugging your app in the simulator. And you may also notice that your colors never work when debugging on the actual device. How do I fix it so it works everywhere, all the time?
 
 You can fix it in a few seconds. Here's how.
 
