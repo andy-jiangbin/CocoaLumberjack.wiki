@@ -37,6 +37,10 @@
     <td>[[ProblemSolution]]</td>
     <td>Common issues you may encounter and their solutions</td>
   </tr>
+  <tr>
+    <td>[[AppCode Support]]</td>
+    <td>How to use CocoaLumberjack in AppCode</td>
+  </tr>
 </table>
 
 ## Intermediate
