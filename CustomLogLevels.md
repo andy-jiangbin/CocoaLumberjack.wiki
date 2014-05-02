@@ -24,6 +24,10 @@ Within MYLog.h you simply undefine the pre-defined stuff, and then set everythin
 
 There is a sample Xcode project that comes with Lumberjack that does exactly this. It looks something like this:
 
+> **Warning**  
+Some internal methods, such as `addLogger:`, ignore custom log levels/flags.  
+To avoid unexpected behaviors use more specific methods such as `addLogger:withLogLevel:`.
+
 MYLog.h:
 ```objective-c
 #import "DDLog.h"
